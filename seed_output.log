@@ -1,0 +1,23 @@
+[dotenv@17.2.3] injecting env (10) from .env.local -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com
+🌱 Starting seed process...
+DEBUG: MONGODB_URI status: Defined
+❌ Seeding failed: MongoServerError: bad auth : Authentication failed.
+    at Connection.sendCommand (C:\Users\dheeraj\OneDrive\Desktop\bookstore\node_modules\mongodb\src\cmap\connection.ts:559:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\dheeraj\OneDrive\Desktop\bookstore\node_modules\mongodb\src\cmap\connection.ts:633:22)
+    at async executeScram (C:\Users\dheeraj\OneDrive\Desktop\bookstore\node_modules\mongodb\src\cmap\auth\scram.ts:113:20)
+    at async ScramSHA256.auth (C:\Users\dheeraj\OneDrive\Desktop\bookstore\node_modules\mongodb\src\cmap\auth\scram.ts:60:12)
+    at async performInitialHandshake (C:\Users\dheeraj\OneDrive\Desktop\bookstore\node_modules\mongodb\src\cmap\connect.ts:164:7)
+    at async connect (C:\Users\dheeraj\OneDrive\Desktop\bookstore\node_modules\mongodb\src\cmap\connect.ts:43:5) {
+  errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+  errorResponse: {
+    ok: 0,
+    errmsg: 'bad auth : Authentication failed.',
+    code: 8000,
+    codeName: 'AtlasError'
+  },
+  ok: 0,
+  code: 8000,
+  codeName: 'AtlasError',
+  connectionGeneration: 0
+}

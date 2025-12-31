@@ -1,0 +1,18 @@
+C:\Users\dheeraj\OneDrive\Desktop\bookstore\lib\db.ts:6
+  throw new Error(
+        ^
+
+
+Error: Please define the MONGODB_URI environment variable inside .env.local
+    at mongoose (C:\Users\dheeraj\OneDrive\Desktop\bookstore\lib\db.ts:6:9)
+    at Object.<anonymous> (C:\Users\dheeraj\OneDrive\Desktop\bookstore\lib\db.ts:46:16)
+    at Module._compile (node:internal/modules/cjs/loader:1469:14)
+    at Object.transformer (C:\Users\dheeraj\AppData\Roaming\npm\node_modules\tsx\dist\register-D46fvsV_.cjs:3:1104)
+    at Module.load (node:internal/modules/cjs/loader:1288:32)
+    at Module._load (node:internal/modules/cjs/loader:1104:12)
+    at Module.require (node:internal/modules/cjs/loader:1311:19)
+    at require (node:internal/modules/helpers:179:18)
+    at Book (C:\Users\dheeraj\OneDrive\Desktop\bookstore\scripts\seed.ts:1:23)
+    at Object.<anonymous> (C:\Users\dheeraj\OneDrive\Desktop\bookstore\scripts\seed.ts:89:6)
+
+Node.js v20.17.0

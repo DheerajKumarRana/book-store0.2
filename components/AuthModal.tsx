@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { FiX, FiEye, FiEyeOff } from 'react-icons/fi';
-import { FcGoogle } from 'react-icons/fc';
+
 import styles from './authModal.module.css';
 
 
@@ -60,9 +60,7 @@ export default function AuthModal({ onClose, initialView = 'login' }: AuthModalP
     const [message, setMessage] = useState(''); // For success messages
     const [loading, setLoading] = useState(false);
 
-    const handleGoogleLogin = () => {
-        signIn('google', { callbackUrl: window.location.href });
-    };
+
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -215,12 +213,7 @@ export default function AuthModal({ onClose, initialView = 'login' }: AuthModalP
                         <h2 className={styles.title}>Welcome Back</h2>
                         <p className={styles.subtitle}>Login to access your cart and orders</p>
 
-                        <button type="button" className={styles.googleBtn} onClick={handleGoogleLogin}>
-                            <FcGoogle size={22} />
-                            Continue with Google
-                        </button>
 
-                        <div className={styles.divider}>or login with email</div>
 
                         <form onSubmit={handleLogin} className={styles.form}>
                             {error && <div className={styles.error}>{error}</div>}
@@ -264,12 +257,7 @@ export default function AuthModal({ onClose, initialView = 'login' }: AuthModalP
                         <h2 className={styles.title}>Create Account</h2>
                         <p className={styles.subtitle}>Join us for exclusive book deals</p>
 
-                        <button type="button" className={styles.googleBtn} onClick={handleGoogleLogin}>
-                            <FcGoogle size={22} />
-                            Sign up with Google
-                        </button>
 
-                        <div className={styles.divider}>or register with email</div>
 
                         <form onSubmit={handleRegister} className={styles.form}>
                             {error && <div className={styles.error}>{error}</div>}

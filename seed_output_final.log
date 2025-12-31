@@ -1,0 +1,11 @@
+[dotenv@17.2.3] injecting env (10) from .env.local -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+🌱 Starting seed process...
+DEBUG: MONGODB_URI status: Defined
+✅ Connected to MongoDB
+📤 Uploading placeholder image to S3...
+✅ Image uploaded: https://book-store0.2.s3.ap-south-1.amazonaws.com/covers/1767169632351_seed-logo.png
+📚 Creating/Updating books...
+✨ Processed: The Great Algorithm
+✨ Processed: Cloud Native Patterns
+✨ Processed: Mystery of the Blue Train
+✅ Seeding complete!

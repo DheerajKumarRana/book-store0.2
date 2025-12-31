@@ -1,22 +1,13 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
+
 import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/db";
 import User from "@/models/User";
 
 export const authOptions: NextAuthOptions = {
     providers: [
-        GoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID || (() => {
-                console.error("❌ [Google Auth] Missing GOOGLE_CLIENT_ID in .env.local");
-                return "";
-            })(),
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET || (() => {
-                console.error("❌ [Google Auth] Missing GOOGLE_CLIENT_SECRET in .env.local");
-                return "";
-            })(),
-        }),
+
         CredentialsProvider({
             name: "Credentials",
             credentials: {
@@ -78,43 +69,15 @@ export const authOptions: NextAuthOptions = {
                 return false; // Access Denied
             }
 
-            if (account.provider === "google") {
-                try {
-                    if (!existingUser) {
-                        const newUser = new User({
-                            name: user.name,
-                            email: user.email,
-                            image: user.image,
-                            role: 'user',
-                            isVerified: true, // Google emails are verified
-                            password: '', // No password for OAuth users
-                        });
-                        await newUser.save();
-                        return true;
-                    }
-                    return true;
-                } catch (error) {
-                    console.error("Error signing in with Google", error);
-                    return false;
-                }
-            }
+
             return true;
         },
         async jwt({ token, user, account }: any) {
             if (account && user) {
                 // On first sign in, user object is available
-                // If it's a google login, we might need to fetch the mongo ID if we just created them
-                if (account.provider === 'google') {
-                    await dbConnect();
-                    const dbUser = await User.findOne({ email: user.email });
-                    if (dbUser) {
-                        token.id = dbUser._id.toString();
-                        token.role = dbUser.role;
-                    }
-                } else {
-                    token.role = user.role;
-                    token.id = user.id;
-                }
+
+                token.role = user.role;
+                token.id = user.id;
             }
             return token;
         },
